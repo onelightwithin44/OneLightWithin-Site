@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Light Within</title>
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Background glows for cinematic effect */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.3;
+    }
+    body::before {
+      width: 600px;
+      height: 600px;
+      top: -200px;
+      left: -100px;
+      background: radial-gradient(circle at center, rgba(245, 158, 11, 0.5), transparent 70%);
+    }
+    body::after {
+      width: 700px;
+      height: 700px;
+      bottom: -300px;
+      right: -250px;
+      background: radial-gradient(circle at center, rgba(255, 215, 100, 0.4), transparent 70%);
+    }
+  </style>
+</head>
+<body class="bg-neutral-950 text-white font-sans">
+  <div class="relative min-h-screen flex flex-col">
+    <header class="px-6 py-8 md:px-12 md:py-12 max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between">
+      <div>
+        <div class="text-sm uppercase tracking-widest text-amber-400">One Light Within</div>
+        <h1 class="mt-6 text-5xl md:text-7xl font-extrabold leading-snug">
+          When the World Feels Heavy
+          <span class="block bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+            Every Soul Needs to Remember
+          </span>
+        </h1>
+        <p class="mt-6 max-w-xl text-lg md:text-xl text-neutral-300">
+          This is more than music. It's a refuge. When the noise gets too loud, come back to the light within.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-4">
+          <button id="donateButton" class="px-8 py-4 text-lg font-semibold rounded-full text-neutral-950 bg-gradient-to-r from-amber-400 to-yellow-400 shadow-lg hover:scale-105 transition">
+            Support the Mission
+          </button>
+          <a href="#about" class="px-8 py-4 text-lg rounded-full border border-white/20 bg-white/10 backdrop-blur-sm hover:bg-white/20 transition">
+            Learn More
+          </a>
+        </div>
+        <p class="mt-3 text-sm text-neutral-500">
+          Replace the Payment Link in the script with your own to enable donations.
+        </p>
+      </div>
+    </header>
+
+    <main class="px-6 md:px-12 flex-grow">
+      <section id="about" class="mt-16 grid md:grid-cols-3 gap-8">
+        <div class="p-8 rounded-3xl border border-white/15 bg-neutral-900/80 backdrop-blur-lg shadow-xl">
+          <h3 class="text-2xl font-bold text-amber-300">Sacred Messages & Music</h3>
+          <p class="mt-3 text-neutral-300 leading-7">
+            Stories, songs and visuals that feel like prayer, created to soothe and uplift every soul.
+          </p>
+        </div>
+        <div class="p-8 rounded-3xl border border-white/15 bg-neutral-900/80 backdrop-blur-lg shadow-xl">
+          <h3 class="text-2xl font-bold text-amber-300">For All Faiths</h3>
+          <p class="mt-3 text-neutral-300 leading-7">
+            Unity in diversity; built on mercy and remembrance for everyone seeking light.
+          </p>
+        </div>
+        <div class="p-8 rounded-3xl border border-white/15 bg-neutral-900/80 backdrop-blur-lg shadow-xl">
+          <h3 class="text-2xl font-bold text-amber-300">Keep the Light Alive</h3>
+          <p class="mt-3 text-neutral-300 leading-7">
+            Your support creates more music, stories, and spaces for everyone seeking the light.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mt-16 px-6 md:px-12 py-8 border-t border-white/10 text-sm text-neutral-500 flex flex-col md:flex-row items-center justify-between">
+      <span id="yearSpan"></span>
+      <span>Built with love and faith.</span>
+    </footer>
+  </div>
+
+  <script>
+    // Payment Link placeholder (update this to your real Stripe Payment Link)
+    const paymentLink = "https://buy.stripe.com/your-link-here";
+    document.getElementById('donateButton').addEventListener('click', function() {
+      if (!paymentLink || paymentLink.includes('your-link-here')) {
+        alert('Please replace the placeholder payment link with your real Stripe Payment Link.');
+        return;
+      }
+      window.open(paymentLink, '_blank', 'noopener,noreferrer');
+    });
+    // Set the current year in the footer
+    document.getElementById('yearSpan').textContent = `© ${new Date().getFullYear()} One Light Within`;
+  </script>
+</body>
+</html>
