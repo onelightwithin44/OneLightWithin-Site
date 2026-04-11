@@ -94,7 +94,7 @@
     // Payment Link placeholder (update this to your real Stripe Payment Link)
     const paymentLink = "https://buy.stripe.com/4gM00l64FcgBe5E2PHdfG00";
     document.getElementById('donateButton').addEventListener('click', function() {
-      if (!paymentLink || paymentLink.includes('your-link-here')) {
+      if (!paymentLink || paymentLink.includes('https://buy.stripe.com/4gM00l64FcgBe5E2PHdfG00')) {
         alert('Please replace the placeholder payment link with your real Stripe Payment Link.');
         return;
       }
