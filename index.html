@@ -90,18 +90,14 @@
     </footer>
   </div>
 
-  <script>
-    // Payment Link placeholder (update this to your real Stripe Payment Link)
-    const paymentLink = "https://buy.stripe.com/4gM00l64FcgBe5E2PHdfG00";
-    document.getElementById('donateButton').addEventListener('click', function() {
-      if (!paymentLink || paymentLink.includes('https://buy.stripe.com/4gM00l64FcgBe5E2PHdfG00')) {
-        alert('Please replace the placeholder payment link with your real Stripe Payment Link.');
-        return;
-      }
-      window.open(paymentLink, '_blank', 'noopener,noreferrer');
-    });
-    // Set the current year in the footer
-    document.getElementById('yearSpan').textContent = `© ${new Date().getFullYear()} One Light Within`;
-  </script>
+ <script>
+const paymentLink = "https://buy.stripe.com/fZu6oJfFf1BXbXw4XPdfG01";
+
+document.getElementById('donateButton').addEventListener('click', function() {
+  window.open(paymentLink, '_blank', 'noopener,noreferrer');
+});
+
+document.getElementById('yearSpan').textContent = `© ${new Date().getFullYear()} One Light Within`;
+</script>
 </body>
 </html>
